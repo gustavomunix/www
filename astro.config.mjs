@@ -9,6 +9,7 @@ import { sqlite } from 'emdash/db';
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  scopedStyleStrategy: 'where',
   integrations: [
     react(),
     emdash({
