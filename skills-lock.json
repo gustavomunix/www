@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "modern-css-astro": {
+      "commit": "102cd036dd7f4a245bf1b9fb668b0d4d113e96f3",
+      "computedHash": "a3dfd21a3914a71474a9be3ad64782daa12885dd7f22c21c3ef0dc61b1d7c448",
+      "skillPath": "SKILL.md",
+      "source": "gustavomunix/modern-css-astro",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,15 @@
+---
+// CONTROL FIXTURE — must ALWAYS fail `lint:css:control`.
+// Proves <style> blocks inside .astro are parsed via postcss-html.
+// Do not fix. Do not lint for real.
+---
+
+<div class="fixture-astro">control</div>
+
+<style>
+  .fixture-astro {
+    color: #00ff00;
+    padding-top: 8px;
+    display: flex;
+  }
+</style>

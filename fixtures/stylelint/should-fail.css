@@ -1,0 +1,9 @@
+/* CONTROL FIXTURE — must ALWAYS fail `lint:css:control`.
+   Proves the lint pipeline actually fires (including the .astro
+   postcss-html override path). Do not fix. Do not lint for real. */
+
+.fixture {
+  color: #ff0000;
+  margin-left: 16px;
+  width: 100px;
+}
