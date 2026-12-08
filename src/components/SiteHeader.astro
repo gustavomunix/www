@@ -1,231 +1,388 @@
 ---
 const links = [
-  { label: 'Projetos', href: '/#projetos' },
-  { label: 'Sobre', href: '/#sobre' },
+    { label: "Projetos", href: "/#projetos" },
+    { label: "Sobre", href: "/#sobre" },
 ];
-const contact = { label: 'Contato', href: 'mailto:gustavomunix98@gmail.com' };
-const word = ['G', 'u', 's', 'm', 'u', 'n', 'i', 'x'];
+const contact = { label: "Contato", href: "mailto:gustavomunix98@gmail.com" };
+const word = ["G", "u", "s", "m", "u", "n", "i", "z"];
 const pathname = Astro.url.pathname;
 ---
+
 <header class="site-header" data-header>
-<nav class="site-nav" aria-label="Principal">
-  <a class="nav-logo" href="/" aria-label="gusmunix — início">
-    <span class="nav-logo-text" aria-hidden="true">
-      {word.map((letter, index) => <span class="letter" style={`--i: ${index}`}>{letter}</span>)}
-    </span>
-  </a>
-  <div class="nav-links">
-    {links.map((link) => (
-      <a aria-current={pathname === link.href ? 'page' : undefined} href={link.href}>{link.label}</a>
-    ))}
-    <a class="nav-contact" href={contact.href}>{contact.label}</a>
-  </div>
-</nav>
+    <nav class="site-nav" aria-label="Principal">
+        <a class="nav-logo" href="/" aria-label="Gusmuniz — início">
+            <span class="nav-logo-text" aria-hidden="true">
+                {word.map((letter, index) => (
+                    <span class="letter" style={`--i: ${index}`}>
+                        {letter}
+                    </span>
+                ))}
+            </span>
+        </a>
+        <div class="nav-links" id="site-nav-links">
+            {links.map((link) => (
+                <a
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    href={link.href}
+                >
+                    {link.label}
+                </a>
+            ))}
+            <a class="nav-contact" href={contact.href}>
+                {contact.label}
+            </a>
+        </div>
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav-links"
+            aria-label="Abrir menu"
+        >
+            <span class="nav-toggle-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+    </nav>
 </header>
 
 <style>
-  /* Registrada para o navegador conseguir interpolar o scale na transição. */
-  @property --logo-scale {
-    syntax: '<number>';
-    inherits: true;
-    initial-value: 0.1556;
-  }
-
-  @layer components {
-    /* Reserva no fluxo a altura do estado grande; o nav é fixed. Crescer/diminuir
-       nunca muda a altura do documento → sem loop de scroll anchoring. */
-    .site-header {
-      block-size: 13.75rem;
+    /* Registrada para o navegador conseguir interpolar o scale na transição. */
+    @property --logo-scale {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0.1556;
     }
 
-    .site-nav {
-      inset-block-start: 0;
-      inset-inline: 0;
-      position: fixed;
-      transition: block-size 0.35s ease;
-      z-index: 100;
-      align-items: center;
-      background: var(--color-white);
-      block-size: 5rem;
-      display: block flex;
-      flex-flow: row;
-      font-family: var(--font-body);
-      font-size: 1.125rem;
-      font-weight: 500;
-      gap: 2.5rem;
-      inline-size: 100%;
-      justify-content: space-between;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-      overflow: hidden;
-      padding: 1.25rem;
+    @layer components {
+        /* Reserva no fluxo a altura do estado grande; o nav é fixed. Crescer/diminuir
+         nunca muda a altura do documento → sem loop de scroll anchoring. */
+        .site-header {
+            block-size: 13.75rem;
+        }
+
+        .site-nav {
+            inset-block-start: 0;
+            inset-inline: 0;
+            position: fixed;
+            transition: block-size 0.35s ease;
+            z-index: 100;
+            align-items: center;
+            background: var(--color-white);
+            block-size: 5rem;
+            display: block flex;
+            flex-flow: row;
+            font-family: var(--font-body);
+            font-size: 1.125rem;
+            font-weight: 500;
+            gap: 2.5rem;
+            inline-size: 100%;
+            justify-content: space-between;
+            letter-spacing: -0.02em;
+            line-height: 1.4;
+            overflow: hidden;
+            padding: 1.25rem;
+        }
+
+        /* Mesmo truque do demibold: o texto é desenhado grande (180px) e reduzido
+         com scale. Assim o G reduzido mantém exatamente a proporção do logo
+         grande em qualquer tamanho (sem hinting/arredondamento de fonte pequena).
+         --logo-w = largura do texto a 180px; --logo-scale = tamanho visual / 180. */
+        .nav-logo {
+            --logo-w: 780px;
+            --logo-scale: 0.1556;
+
+            align-items: center;
+            block-size: calc(180px * var(--logo-scale) * 0.82);
+            color: var(--color-black);
+            display: block flex;
+            flex: none;
+            font-family: var(--font-display);
+            transition: --logo-scale 0.35s ease;
+            inline-size: calc(var(--logo-w) * var(--logo-scale));
+            line-height: 1;
+            overflow: visible;
+            white-space: nowrap;
+        }
+
+        /* line-height 0,82 = (ascendente 187 − descendente 40) / 180 da Jakarta:
+         a caixa da letra vai do ponto do "i" à baseline, como no demibold. */
+        .nav-logo-text {
+            align-items: baseline;
+            display: block flex;
+            flex: none;
+            font-size: 180px;
+            font-weight: 600;
+            inline-size: var(--logo-w);
+            line-height: 0.82;
+            letter-spacing: -0.02em;
+            transform: scale(var(--logo-scale));
+            transform-origin: left center;
+        }
+
+        /* Entrada do anterior: letras surgem do blur em sequência, só no load. */
+        @media (prefers-reduced-motion: no-preference) {
+            .nav-logo-text .letter {
+                animation: blur-in 0.6s ease both;
+                animation-delay: calc(var(--i) * 55ms);
+            }
+        }
+
+        @keyframes blur-in {
+            from {
+                filter: blur(12px);
+                opacity: 0;
+            }
+
+            to {
+                filter: blur(0);
+                opacity: 1;
+            }
+        }
+
+        /* Regra do G: bold (700) e na altura do x-height; o resto fica em 600.
+         Medido em pixels: a 0,71em o topo do G batia no topo reto do "u", mas o G
+         é redondo e precisa do overshoot igual ao "s"/"n" (ficava ~3% menor).
+         A 0,73em o topo do G alinha com o topo redondo do "s". */
+        .nav-logo-text .letter:first-child {
+            font-size: 0.73em;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            align-items: center;
+            color: var(--color-black);
+            display: block flex;
+            flex-flow: row;
+            gap: 1.25rem;
+            justify-content: center;
+            min-inline-size: 0;
+            overflow: hidden;
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s;
+        }
+
+        .nav-links a,
+        .nav-contact {
+            white-space: nowrap;
+        }
+
+        .nav-links a[aria-current="page"] {
+            color: var(--color-dark-gray);
+        }
+
+        .nav-contact {
+            display: none;
+            flex: none;
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s;
+        }
+
+        @media (width >= 50.625rem) {
+            .nav-contact {
+                display: block flow;
+            }
+        }
+
+        /* Botão do menu mobile (visível só abaixo de 48rem, na regra do painel). */
+        .nav-toggle {
+            display: none;
+            flex: none;
+            place-items: center;
+            inline-size: 2.75rem;
+            block-size: 2.75rem;
+            padding: 0;
+            border: 2px solid var(--color-black);
+            border-radius: 0.25rem;
+            background: transparent;
+            color: var(--color-black);
+            cursor: pointer;
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s;
+        }
+
+        .nav-toggle-icon {
+            display: block flex;
+            flex-flow: column;
+            gap: 6px;
+        }
+
+        .nav-toggle-icon span {
+            display: block flow;
+            inline-size: 1.25rem;
+            block-size: 2px;
+            background: currentColor;
+            transition: transform 0.25s ease;
+        }
+
+        .site-header[data-open] .nav-toggle-icon span:first-child {
+            transform: translateY(4px) rotate(45deg);
+        }
+
+        .site-header[data-open] .nav-toggle-icon span:last-child {
+            transform: translateY(-4px) rotate(-45deg);
+        }
+
+        @media (width >= 75rem) {
+            .site-nav {
+                padding-inline: 2.5rem;
+            }
+
+            .nav-logo {
+                --logo-scale: 0.4;
+            }
+        }
+
+        /* Estado grande (topo da página): nav alto e logo maior (72px → 150px). */
+        .site-header:not([data-compact]) .site-nav {
+            block-size: 13.75rem;
+        }
+
+        .site-header:not([data-compact]) .nav-logo {
+            --logo-scale: 0.4;
+        }
+
+        /* Nav (links e botão do menu) só no compacto, como no header anterior. */
+        .site-header:not([data-compact])
+            :is(.nav-links, .nav-contact, .nav-toggle) {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        @media (width >= 48rem) {
+            .site-header:not([data-compact]) .nav-logo {
+                --logo-scale: 0.8333;
+            }
+        }
+
+        /* Menu mobile em tela cheia (<48rem), como no demibold: barra slim sobre o
+         painel colorido e links grandes empilhados à esquerda. */
+        @media (width < 48rem) {
+            .site-header[data-open] .site-nav {
+                block-size: 5rem;
+            }
+
+            .site-header[data-open] .nav-logo {
+                --logo-scale: 0.1556;
+            }
+
+            .nav-toggle {
+                display: inline grid;
+            }
+
+            .nav-links {
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                align-items: flex-start;
+                flex-flow: column;
+                justify-content: flex-start;
+                gap: 1.5rem;
+                padding-block: 6.5rem 1.25rem;
+                padding-inline: 1.25rem;
+                background: var(--color-accent);
+                font-size: clamp(2.5rem, 11vi, 3.5rem);
+                line-height: 1.2;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+            .site-header[data-open] .nav-links {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+
+            .site-header[data-open] .nav-links a[aria-current="page"] {
+                color: var(--color-black);
+            }
+
+            .site-header[data-open] .nav-contact {
+                display: block flow;
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .site-header[data-open] .nav-toggle {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .site-nav,
+            .nav-logo,
+            .nav-links,
+            .nav-contact,
+            .nav-toggle,
+            .nav-toggle-icon span {
+                transition: none;
+            }
+        }
     }
-
-    /* Mesmo truque do demibold: o texto é desenhado grande (180px) e reduzido
-       com scale. Assim o G reduzido mantém exatamente a proporção do logo
-       grande em qualquer tamanho (sem hinting/arredondamento de fonte pequena).
-       --logo-w = largura do texto a 180px; --logo-scale = tamanho visual / 180. */
-    .nav-logo {
-      --logo-w: 790px;
-      --logo-scale: 0.1556;
-
-      color: var(--color-black);
-      flex: none;
-      font-family: var(--font-display);
-      transition: --logo-scale 0.35s ease;
-      inline-size: calc(var(--logo-w) * var(--logo-scale));
-      line-height: 1;
-      overflow: visible;
-      white-space: nowrap;
-    }
-
-    .nav-logo-text {
-      align-items: baseline;
-      display: block flex;
-      font-size: 180px;
-      font-weight: 600;
-      inline-size: var(--logo-w);
-      letter-spacing: -0.02em;
-      transform: scale(var(--logo-scale));
-      transform-origin: left center;
-    }
-
-    /* Entrada do anterior: letras surgem do blur em sequência, só no load. */
-    @media (prefers-reduced-motion: no-preference) {
-      .nav-logo-text .letter {
-        animation: blur-in 0.6s ease both;
-        animation-delay: calc(var(--i) * 55ms);
-      }
-    }
-
-    @keyframes blur-in {
-      from {
-        filter: blur(12px);
-        opacity: 0;
-      }
-
-      to {
-        filter: blur(0);
-        opacity: 1;
-      }
-    }
-
-    /* Regra do G: bold (700) e na altura do x-height; o resto fica em 600.
-       Medido em pixels: a 0,71em o topo do G batia no topo reto do "u", mas o G
-       é redondo e precisa do overshoot igual ao "s"/"n" (ficava ~3% menor).
-       A 0,73em o topo do G alinha com o topo redondo do "s". */
-    .nav-logo-text .letter:first-child {
-      font-size: 0.73em;
-      font-weight: 700;
-    }
-
-    .nav-links {
-      align-items: center;
-      color: var(--color-black);
-      display: block flex;
-      flex-flow: row;
-      gap: 1.25rem;
-      justify-content: center;
-      min-inline-size: 0;
-      overflow: hidden;
-      transition:
-        opacity 0.25s ease,
-        visibility 0.25s;
-    }
-
-    .nav-links a,
-    .nav-contact {
-      white-space: nowrap;
-    }
-
-    .nav-links a[aria-current='page'] {
-      color: var(--color-dark-gray);
-    }
-
-    .nav-contact {
-      display: none;
-      flex: none;
-      transition:
-        opacity 0.25s ease,
-        visibility 0.25s;
-    }
-
-    @media (width >= 50.625rem) {
-      .nav-contact {
-        display: block flow;
-      }
-    }
-
-    @media (width >= 75rem) {
-      .site-nav {
-        padding-inline: 2.5rem;
-      }
-
-      .nav-logo {
-        --logo-scale: 0.4;
-      }
-    }
-
-    /* Estado grande (topo da página): nav alto e logo maior (72px → 150px). */
-    .site-header:not([data-compact]) .site-nav {
-      block-size: 13.75rem;
-    }
-
-    .site-header:not([data-compact]) .nav-logo {
-      --logo-scale: 0.4;
-    }
-
-    /* Links só no compacto, como no header anterior. */
-    .site-header:not([data-compact]) :is(.nav-links, .nav-contact) {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    @media (width >= 48rem) {
-      .site-header:not([data-compact]) .nav-logo {
-        --logo-scale: 0.6;
-      }
-    }
-
-    @media (width >= 75rem) {
-      .site-header:not([data-compact]) .nav-logo {
-        --logo-scale: 0.8333;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .site-nav,
-      .nav-logo,
-      .nav-links,
-      .nav-contact {
-        transition: none;
-      }
-    }
-  }
 </style>
 
 <script>
-  const header = document.querySelector('[data-header]');
-  // Encolhe depois de 200px de scroll e só cresce abaixo de 160px.
-  const ENTER = 200;
-  const EXIT = 160;
-  // Cooldown: depois de trocar, espera a transição (0,35s) terminar antes de
-  // aceitar outra troca; ao fim reavalia o scroll atual.
-  const COOLDOWN = 400;
-  let compact = false;
-  let locked = false;
-  const update = () => {
-    if (locked) return;
-    const next = compact ? window.scrollY > EXIT : window.scrollY > ENTER;
-    if (next === compact) return;
-    compact = next;
-    header?.toggleAttribute('data-compact', compact);
-    locked = true;
-    window.setTimeout(() => {
-      locked = false;
-      update();
-    }, COOLDOWN);
-  };
-  update();
-  window.addEventListener('scroll', update, { passive: true });
+    const header = document.querySelector("[data-header]");
+    const toggle = document.querySelector(".nav-toggle");
+    const menuLinks = document.querySelector(".nav-links");
+    const isOpen = () => header?.hasAttribute("data-open") ?? false;
+    const setOpen = (open, focusToggle = false) => {
+        header?.toggleAttribute("data-open", open);
+        toggle?.setAttribute("aria-expanded", String(open));
+        toggle?.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) {
+            window.setTimeout(() => {
+                if (isOpen())
+                    menuLinks
+                        ?.querySelector("a")
+                        ?.focus({ preventScroll: true });
+            }, 260);
+        } else if (focusToggle) {
+            toggle?.focus({ preventScroll: true });
+        }
+    };
+    toggle?.addEventListener("click", () => {
+        const next = !isOpen();
+        setOpen(next, !next);
+    });
+    menuLinks?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+    });
+    window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isOpen()) setOpen(false, true);
+    });
+    window
+        .matchMedia("(width >= 48rem)")
+        .addEventListener("change", (event) => {
+            if (event.matches && isOpen()) setOpen(false);
+        });
+    // Encolhe depois de 200px de scroll e só cresce abaixo de 160px.
+    const ENTER = 200;
+    const EXIT = 160;
+    // Cooldown: depois de trocar, espera a transição (0,35s) terminar antes de
+    // aceitar outra troca; ao fim reavalia o scroll atual.
+    const COOLDOWN = 400;
+    let compact = false;
+    let locked = false;
+    const update = () => {
+        if (locked) return;
+        const next = compact ? window.scrollY > EXIT : window.scrollY > ENTER;
+        if (next === compact) return;
+        compact = next;
+        header?.toggleAttribute("data-compact", compact);
+        locked = true;
+        window.setTimeout(() => {
+            locked = false;
+            update();
+        }, COOLDOWN);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
 </script>
