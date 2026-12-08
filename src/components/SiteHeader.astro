@@ -82,7 +82,11 @@ const pathname = Astro.url.pathname;
             letter-spacing: -0.02em;
             line-height: 1.4;
             overflow: hidden;
-            padding: 1.25rem;
+            padding-block: 1.25rem;
+            padding-inline: max(
+                var(--section-pad),
+                calc((100vi - var(--max-content)) / 2 + var(--section-pad))
+            );
         }
 
         /* Mesmo truque do demibold: o texto é desenhado grande (180px) e reduzido
@@ -227,10 +231,6 @@ const pathname = Astro.url.pathname;
         }
 
         @media (width >= 75rem) {
-            .site-nav {
-                padding-inline: 2.5rem;
-            }
-
             .nav-logo {
                 --logo-scale: 0.4;
             }

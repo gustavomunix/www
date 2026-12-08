@@ -56,7 +56,7 @@
     --font-body: 'Manrope Variable', Manrope, system-ui, sans-serif;
     --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
     --radius-pill: 100px;
-    --max-content: 110rem;
+    --max-content: 108rem; /* 1728px: container padrão do site */
     --section-pad: 1.25rem;
   }
 

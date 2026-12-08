@@ -18,6 +18,7 @@
     "@astrojs/react": "^7.1.9",
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@lucide/astro": "^1.88.0",
     "astro": "^7.4.14",
     "emdash": "^1.7.0",
     "motion": "^15.0.1",

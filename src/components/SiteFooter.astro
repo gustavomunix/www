@@ -1,0 +1,282 @@
+---
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+
+const email = "gustavomunix98@gmail.com";
+const sitemap = [
+    { label: "Projetos", href: "/#projetos" },
+    { label: "Sobre", href: "/#sobre" },
+    { label: "Contato", href: `mailto:${email}` },
+];
+const socials = [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/gustavomunix" },
+    { label: "GitHub", href: "https://github.com/gustavomunix" },
+    {
+        label: "Currículo",
+        href: "https://github.com/gustavomunix/cv/releases/latest/download/Gustavo_Muniz_CV.pdf",
+    },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+        <div class="footer-contact">
+            <div class="footer-contact-lines">
+                <a class="footer-email" href={`mailto:${email}`}>{email}</a>
+                <a class="footer-phone" href="tel:+5511984446309">(11) 98444-6309</a>
+            </div>
+            <a class="footer-cta" href={`mailto:${email}`}>
+                Iniciar um projeto
+                <span class="footer-cta-pill" aria-hidden="true">
+                    <ArrowRight class="footer-cta-icon" aria-hidden="true" />
+                </span>
+            </a>
+        </div>
+        <div class="footer-cols">
+        <nav class="footer-col" aria-label="Mapa do site">
+            <h2 class="footer-heading">Sitemap</h2>
+            <ul>
+                {sitemap.map((link) => (
+                    <li><a href={link.href}><ArrowRight class="footer-link-arrow" aria-hidden="true" />{link.label}</a></li>
+                ))}
+            </ul>
+        </nav>
+        <div class="footer-col">
+            <h2 class="footer-heading">Redes</h2>
+            <ul>
+                {socials.map((link) => (
+                    <li><a href={link.href} target="_blank" rel="noopener noreferrer"><ArrowRight class="footer-link-arrow" aria-hidden="true" />{link.label}</a></li>
+                ))}
+            </ul>
+        </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <p>Copyright {year} Gusmuniz. Todos os direitos reservados.</p>
+        <p>Política de Privacidade · Termos de Serviço</p>
+    </div>
+    <p class="site-footer-word" aria-hidden="true">gusmuniz</p>
+  </div>
+</footer>
+
+<style>
+    @layer components {
+        /* Reveal: o footer fica preso ao fundo da viewport atrás do conteúdo
+           (ver .page-content no Base) e aparece conforme a página rola. */
+        .site-footer {
+            position: sticky;
+            inset-block-end: 0;
+            z-index: 0;
+            overflow: hidden;
+            padding-block: clamp(3rem, 10vb, 6rem) 0;
+            background: var(--color-menu);
+            color: var(--color-black);
+            font-family: var(--font-body);
+        }
+
+        /* Container padrão do site (1728px, token --max-content) centrado, fundo sangrando. */
+        .footer-inner {
+            container-type: inline-size;
+            max-inline-size: var(--max-content);
+            margin-inline: auto;
+            padding-inline: var(--section-pad);
+        }
+
+        .footer-grid {
+            display: block flex;
+            justify-content: space-between;
+            gap: clamp(2rem, 6vi, 6rem);
+        }
+
+        .footer-cols {
+            display: block flex;
+            gap: clamp(3rem, 10vi, 9rem);
+        }
+
+        .footer-contact {
+            display: block flex;
+            flex-flow: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .footer-contact-lines {
+            display: block flex;
+            flex-flow: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .footer-email,
+        .footer-phone {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .footer-cta {
+            align-items: center;
+            display: inline flex;
+            gap: 1rem;
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 4vi, 2.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .footer-cta-pill {
+            display: inline grid;
+            place-items: center;
+            padding-block: 0.35em;
+            padding-inline: 1em;
+            border-radius: var(--radius-pill);
+            background: var(--color-black);
+            color: var(--color-white);
+            font-size: 0.55em;
+            line-height: 0;
+        }
+
+        .footer-heading {
+            margin-block-end: 1rem;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .footer-col {
+            min-inline-size: 8.5rem;
+        }
+
+        .footer-col ul {
+            display: block flex;
+            flex-flow: column;
+            gap: 0.75rem;
+        }
+
+        .footer-col a {
+            align-items: center;
+            display: inline flex;
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+        /* Seta Lucide (componente filho, daí o :global): surge e empurra o texto no hover. */
+        :global(.footer-link-arrow) {
+            flex: none;
+            inline-size: 0;
+            margin-inline-end: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition:
+                inline-size 0.3s ease,
+                margin-inline-end 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+        .footer-col a:hover :global(.footer-link-arrow),
+        .footer-col a:focus-visible :global(.footer-link-arrow) {
+            inline-size: 1em;
+            margin-inline-end: 0.4em;
+            opacity: 1;
+        }
+
+        :global(.footer-cta-icon) {
+            display: block flow;
+            inline-size: 1em;
+            block-size: 1em;
+            transition:
+                transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+                color 0.35s ease;
+        }
+
+        .footer-cta:hover :global(.footer-cta-icon),
+        .footer-cta:focus-visible :global(.footer-cta-icon) {
+            transform: rotate(-45deg);
+            color: var(--color-menu);
+        }
+
+        .footer-col a:hover,
+        .footer-email:hover,
+        .footer-phone:hover,
+        .footer-cta:hover {
+            text-decoration: underline;
+        }
+
+        .site-footer :focus-visible {
+            outline-color: var(--color-black);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .footer-col a,
+            :global(.footer-link-arrow),
+            :global(.footer-cta-icon) {
+                transition: none;
+            }
+        }
+
+        .footer-meta {
+            display: block flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
+            margin-block-start: clamp(4rem, 14vb, 9rem);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* Wordmark gigante na base, como no demibold: caixa = tinta (0,82)
+           e baseline encostada na borda inferior do footer. */
+        .site-footer-word {
+            margin-block-start: clamp(2rem, 6vb, 4rem);
+            margin-block-end: 0.22em;
+            font-family: var(--font-display);
+            font-size: 22cqi;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 0.82;
+            white-space: nowrap;
+            will-change: transform;
+        }
+
+        @media (width < 48rem) {
+            .footer-grid {
+                flex-flow: column;
+            }
+
+            .footer-cols {
+                justify-content: space-between;
+                gap: 2rem;
+            }
+        }
+    }
+</style>
+
+<script>
+    const footer = document.querySelector('[data-footer]');
+    const word = footer?.querySelector('.site-footer-word');
+    if (footer && word && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            const remaining =
+                document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+            const progress = Math.min(1, Math.max(0, 1 - remaining / footer.offsetHeight));
+            word.style.transform = `translateY(${(1 - progress) * 35}%)`;
+        };
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+    }
+</script>
