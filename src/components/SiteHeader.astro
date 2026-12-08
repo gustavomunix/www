@@ -18,8 +18,8 @@ const pathname = Astro.url.pathname;
     {links.map((link) => (
       <a aria-current={pathname === link.href ? 'page' : undefined} href={link.href}>{link.label}</a>
     ))}
+    <a class="nav-contact" href={contact.href}>{contact.label}</a>
   </div>
-  <a class="nav-contact" href={contact.href}>{contact.label}</a>
 </nav>
 </header>
 
@@ -49,9 +49,14 @@ const pathname = Astro.url.pathname;
       block-size: 5rem;
       display: block flex;
       flex-flow: row;
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      font-weight: 500;
       gap: 2.5rem;
       inline-size: 100%;
       justify-content: space-between;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
       overflow: hidden;
       padding: 1.25rem;
     }
@@ -119,15 +124,13 @@ const pathname = Astro.url.pathname;
       color: var(--color-black);
       display: block flex;
       flex-flow: row;
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
       gap: 1.25rem;
       justify-content: center;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
       min-inline-size: 0;
       overflow: hidden;
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s;
     }
 
     .nav-links a,
@@ -142,11 +145,9 @@ const pathname = Astro.url.pathname;
     .nav-contact {
       display: none;
       flex: none;
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s;
     }
 
     @media (width >= 50.625rem) {
@@ -175,13 +176,6 @@ const pathname = Astro.url.pathname;
     }
 
     /* Links só no compacto, como no header anterior. */
-    .nav-links,
-    .nav-contact {
-      transition:
-        opacity 0.25s ease,
-        visibility 0.25s;
-    }
-
     .site-header:not([data-compact]) :is(.nav-links, .nav-contact) {
       opacity: 0;
       visibility: hidden;
@@ -201,7 +195,9 @@ const pathname = Astro.url.pathname;
 
     @media (prefers-reduced-motion: reduce) {
       .site-nav,
-      .nav-logo {
+      .nav-logo,
+      .nav-links,
+      .nav-contact {
         transition: none;
       }
     }
@@ -210,9 +206,9 @@ const pathname = Astro.url.pathname;
 
 <script>
   const header = document.querySelector('[data-header]');
-  // Como antes: só encolhe depois de 560px de scroll e só cresce abaixo de 520px.
-  const ENTER = 560;
-  const EXIT = 520;
+  // Encolhe depois de 200px de scroll e só cresce abaixo de 160px.
+  const ENTER = 200;
+  const EXIT = 160;
   // Cooldown: depois de trocar, espera a transição (0,35s) terminar antes de
   // aceitar outra troca; ao fim reavalia o scroll atual.
   const COOLDOWN = 400;

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 <Base pageName="home">
   <main>
     <h1 class="visually-hidden">Gustavo Muniz — Desenvolvedor Full Stack</h1>
-    <!-- TEMP scroll test — remover antes das seções reais (não commitar) -->
+    <!-- TEMP — remover antes das seções reais -->
     <section>
       <h2>Lorem ipsum dolor</h2>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
@@ -34,13 +34,20 @@ import Base from '../layouts/Base.astro';
 
 <style>
   @layer components {
-    /* TEMP scroll test — remover junto com o lorem */
     main {
       padding-inline: var(--section-pad);
     }
 
     main section {
-      min-block-size: 80vb;
+      padding-block: clamp(2.5rem, 8vb, 5rem);
+    }
+
+    main section h2 {
+      margin-block-end: 1rem;
+    }
+
+    main section p + p {
+      margin-block-start: 1em;
     }
   }
 </style>
