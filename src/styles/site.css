@@ -52,6 +52,7 @@
     --color-gray: oklch(51.3% 0 0);
     --color-dark-gray: oklch(27.1% 0 0);
     --color-accent: oklch(66% 0.2 42deg);
+    --color-menu: oklch(76.2% 0.143 224.2deg); /* #00c4f5 do demibold */
     --font-body: 'Manrope Variable', Manrope, system-ui, sans-serif;
     --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
     --radius-pill: 100px;

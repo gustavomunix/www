@@ -195,8 +195,7 @@ const pathname = Astro.url.pathname;
             inline-size: 2.75rem;
             block-size: 2.75rem;
             padding: 0;
-            border: 2px solid var(--color-black);
-            border-radius: 0.25rem;
+            border: none;
             background: transparent;
             color: var(--color-black);
             cursor: pointer;
@@ -216,7 +215,7 @@ const pathname = Astro.url.pathname;
             inline-size: 1.25rem;
             block-size: 2px;
             background: currentColor;
-            transition: transform 0.25s ease;
+            transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
         }
 
         .site-header[data-open] .nav-toggle-icon span:first-child {
@@ -284,18 +283,57 @@ const pathname = Astro.url.pathname;
                 gap: 1.5rem;
                 padding-block: 6.5rem 1.25rem;
                 padding-inline: 1.25rem;
-                background: var(--color-accent);
-                font-size: clamp(2.5rem, 11vi, 3.5rem);
+                background: var(--color-menu);
+                clip-path: inset(0 0 100% 0);
+                font-size: 2.5rem;
                 line-height: 1.2;
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none;
+                transition:
+                    opacity 0.3s ease,
+                    visibility 0.45s,
+                    clip-path 0.45s ease;
             }
 
             .site-header[data-open] .nav-links {
+                clip-path: inset(0 0 0 0);
                 opacity: 1;
                 visibility: visible;
                 pointer-events: auto;
+            }
+
+            .nav-links .nav-contact {
+                display: block flow;
+            }
+
+            .nav-links a {
+                opacity: 0;
+                transform: translateX(-2rem);
+                transition:
+                    opacity 0.35s ease,
+                    transform 0.35s ease;
+            }
+
+            .site-header[data-open] .nav-links a {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            .site-header[data-open] .nav-links a:nth-child(1) {
+                transition-delay: 0.15s;
+            }
+
+            .site-header[data-open] .nav-links a:nth-child(2) {
+                transition-delay: 0.25s;
+            }
+
+            .site-header[data-open] .nav-links a:nth-child(3) {
+                transition-delay: 0.35s;
+            }
+
+            .nav-links a:focus-visible {
+                outline-color: var(--color-black);
             }
 
             .site-header[data-open] .nav-links a[aria-current="page"] {
@@ -303,7 +341,6 @@ const pathname = Astro.url.pathname;
             }
 
             .site-header[data-open] .nav-contact {
-                display: block flow;
                 opacity: 1;
                 visibility: visible;
             }
@@ -318,6 +355,7 @@ const pathname = Astro.url.pathname;
             .site-nav,
             .nav-logo,
             .nav-links,
+            .nav-links a,
             .nav-contact,
             .nav-toggle,
             .nav-toggle-icon span {
