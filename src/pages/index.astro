@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base pageName="home">
-  <main>
+  <main class="container">
     <h1 class="visually-hidden">Gustavo Muniz — Desenvolvedor Full Stack</h1>
     <!-- TEMP — remover antes das seções reais -->
     <section>
@@ -34,12 +34,6 @@ import Base from '../layouts/Base.astro';
 
 <style>
   @layer components {
-    main {
-      max-inline-size: var(--max-content);
-      margin-inline: auto;
-      padding-inline: var(--section-pad);
-    }
-
     main section {
       padding-block: clamp(2.5rem, 8vb, 5rem);
     }

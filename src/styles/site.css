@@ -47,10 +47,6 @@
     color-scheme: light;
     --color-black: oklch(0% 0 0);
     --color-white: oklch(100% 0 0);
-    --color-paper: oklch(96.2% 0 0);
-    --color-line: oklch(91% 0 0);
-    --color-gray: oklch(51.3% 0 0);
-    --color-dark-gray: oklch(27.1% 0 0);
     --color-accent: oklch(66% 0.2 42deg);
     --color-menu: oklch(76.2% 0.143 224.2deg); /* #00c4f5 do demibold */
     --font-body: 'Manrope Variable', Manrope, system-ui, sans-serif;
@@ -78,9 +74,6 @@
   }
 
   body {
-    background: var(--color-white);
-    color: var(--color-black);
-    font-size: 1rem;
     font-weight: 500;
     line-height: 1.6;
     min-inline-size: 20rem;
@@ -91,7 +84,6 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.2;
     text-wrap: balance;
@@ -114,6 +106,13 @@
 }
 
 @layer utilities {
+  /* Container padrão do site: 1728px centrado com o respiro lateral. */
+  .container {
+    max-inline-size: var(--max-content);
+    margin-inline: auto;
+    padding-inline: var(--section-pad);
+  }
+
   .visually-hidden {
     block-size: 1px;
     clip-path: inset(50%);

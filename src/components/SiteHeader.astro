@@ -5,7 +5,6 @@ const links = [
 ];
 const contact = { label: "Contato", href: "mailto:gustavomunix98@gmail.com" };
 const word = ["G", "u", "s", "m", "u", "n", "i", "z"];
-const pathname = Astro.url.pathname;
 ---
 
 <header class="site-header" data-header>
@@ -21,10 +20,7 @@ const pathname = Astro.url.pathname;
         </a>
         <div class="nav-links" id="site-nav-links">
             {links.map((link) => (
-                <a
-                    aria-current={pathname === link.href ? "page" : undefined}
-                    href={link.href}
-                >
+                <a href={link.href}>
                     {link.label}
                 </a>
             ))}
@@ -94,7 +90,7 @@ const pathname = Astro.url.pathname;
          grande em qualquer tamanho (sem hinting/arredondamento de fonte pequena).
          --logo-w = largura do texto a 180px; --logo-scale = tamanho visual / 180. */
         .nav-logo {
-            --logo-w: 780px;
+            --logo-w: 779px;
             --logo-scale: 0.1556;
 
             align-items: center;
@@ -146,11 +142,14 @@ const pathname = Astro.url.pathname;
         }
 
         /* Regra do G: bold (700) e na altura do x-height; o resto fica em 600.
-         Medido em pixels: a 0,71em o topo do G batia no topo reto do "u", mas o G
-         é redondo e precisa do overshoot igual ao "s"/"n" (ficava ~3% menor).
-         A 0,73em o topo do G alinha com o topo redondo do "s". */
+         Diferença maiúscula × minúscula: sem redução o topo do G passaria o resto
+         em 38px (136 − 98). Tamanho pela tinta: x-height do resto = 98px a 180px
+         e cap-height do G a 180px/700 = 136px, logo 180 × 98/136 ≈ 129,7px =
+         0,72em. O line-height (0,82) é o mesmo nas duas e o flex alinha pela
+         baseline, então a tinta fecha em 98 × 99px. O footer usa a mesma regra
+         no wordmark, via ::first-letter. */
         .nav-logo-text .letter:first-child {
-            font-size: 0.73em;
+            font-size: 0.72em;
             font-weight: 700;
         }
 
@@ -163,9 +162,6 @@ const pathname = Astro.url.pathname;
             justify-content: center;
             min-inline-size: 0;
             overflow: hidden;
-            transition:
-                opacity 0.25s ease,
-                visibility 0.25s;
         }
 
         .nav-links a,
@@ -173,19 +169,12 @@ const pathname = Astro.url.pathname;
             white-space: nowrap;
         }
 
-        .nav-links a[aria-current="page"] {
-            color: var(--color-dark-gray);
-        }
-
         .nav-contact {
             display: none;
             flex: none;
-            transition:
-                opacity 0.25s ease,
-                visibility 0.25s;
         }
 
-        @media (width >= 50.625rem) {
+        @media (width >= 48rem) {
             .nav-contact {
                 display: block flow;
             }
@@ -203,6 +192,11 @@ const pathname = Astro.url.pathname;
             background: transparent;
             color: var(--color-black);
             cursor: pointer;
+        }
+
+        .nav-links,
+        .nav-contact,
+        .nav-toggle {
             transition:
                 opacity 0.25s ease,
                 visibility 0.25s;
@@ -247,7 +241,7 @@ const pathname = Astro.url.pathname;
 
         /* Nav (links e botão do menu) só no compacto, como no header anterior. */
         .site-header:not([data-compact])
-            :is(.nav-links, .nav-contact, .nav-toggle) {
+            :is(.nav-links, .nav-toggle) {
             opacity: 0;
             visibility: hidden;
         }
@@ -334,15 +328,6 @@ const pathname = Astro.url.pathname;
 
             .nav-links a:focus-visible {
                 outline-color: var(--color-black);
-            }
-
-            .site-header[data-open] .nav-links a[aria-current="page"] {
-                color: var(--color-black);
-            }
-
-            .site-header[data-open] .nav-contact {
-                opacity: 1;
-                visibility: visible;
             }
 
             .site-header[data-open] .nav-toggle {
